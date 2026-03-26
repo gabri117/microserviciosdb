@@ -1,0 +1,4 @@
+-- Inicializacion de la base de datos sagadb
+-- Las tablas son creadas por Hibernate (ddl-auto=update) en cada microservicio.
+-- Los datos de prueba son cargados por el DataLoader de ms-inventario.
+-- Este archivo existe para asegurar que la base de datos se inicializa correctamente.

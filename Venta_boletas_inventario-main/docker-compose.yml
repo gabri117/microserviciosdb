@@ -1,0 +1,48 @@
+version: "3.8"
+
+# =============================================
+# Docker Compose - MS Inventario + PostgreSQL
+# =============================================
+# Uso:
+#   docker-compose up --build       (levanta todo)
+#   docker-compose down             (baja todo)
+#   docker-compose down -v          (baja y borra volumen de BD)
+# =============================================
+
+services:
+  # --- Base de datos PostgreSQL ---
+  postgres-inventario:
+    image: postgres:15-alpine
+    container_name: postgres-inventario
+    environment:
+      POSTGRES_DB: inventario_db
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD:
+    ports:
+      - "5433:5432" # Puerto 5433 en host para no chocar con Postgres local
+    volumes:
+      - postgres_inventario_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d inventario_db"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # --- MS Inventario ---
+  ms-inventario:
+    build: .
+    container_name: ms-inventario
+    ports:
+      - "8082:8082"
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres-inventario:5432/inventario_db
+      SPRING_DATASOURCE_USERNAME: postgres
+      SPRING_DATASOURCE_PASSWORD:
+      SPRING_JPA_HIBERNATE_DDL_AUTO: update
+    depends_on:
+      postgres-inventario:
+        condition: service_healthy
+    restart: on-failure
+
+volumes:
+  postgres_inventario_data:
