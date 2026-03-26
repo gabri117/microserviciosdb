@@ -56,3 +56,18 @@ Thumbs.db
 # Local configuration
 .env
 *.local
+
+# Security and Keys
+*.pem
+*.key
+*.pub
+*.cert
+*.crt
+*.p12
+*.pks
+*.jks
+id_rsa
+id_ed25519
+.ssh/
+secrets.yml
+credentials.json
